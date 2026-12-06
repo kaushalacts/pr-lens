@@ -1,0 +1,32 @@
+{
+  "name": "pr-lens",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "vars": {
+    "REVIEW_AUTHOR": "kaushalacts",
+    "REVIEW_REPOSITORIES": "kaushalacts/Vyom",
+    "REVIEW_MODEL": "openai/gpt-oss-120b"
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "REVIEWS",
+        "queue": "pr-lens-reviews"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "pr-lens-reviews",
+        "max_batch_size": 1,
+        "max_batch_timeout": 1,
+        "max_concurrency": 1,
+        "max_retries": 3,
+        "dead_letter_queue": "pr-lens-failed"
+      }
+    ]
+  },
+  "compatibility_flags": [
+    "fetch_redirect_error"
+  ]
+}
